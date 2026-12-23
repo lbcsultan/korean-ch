@@ -44,6 +44,13 @@ npm run build    # out/ 에 정적 파일 생성 (서버 없이 배포)
 문장 풀이(`/translate/`)는 넣은 문장을 읽어 주고, 자주 쓰는 조사와 어미를 떼어 단어장과 맞춰 본다(`lib/analyze.ts`).
 번역은 브라우저에 들어 있는 Translator API 가 있을 때만 한다(`lib/translator.ts`). 없으면 번역 사이트로 가는 버튼을 보여 준다.
 
+## 앱으로 설치
+
+휴대폰 홈 화면에 설치할 수 있다(PWA). 설치는 https 주소에 올린 뒤에만 된다(`localhost` 는 예외). 하위 경로가 아니라 주소의 맨 앞(`/`)에 올려야 한다.
+이름과 아이콘은 `app/manifest.ts`, `app/icon.svg`, `app/apple-icon.png`, `public/icons/` 에 있다. 설치 버튼과 기기별 안내는 `components/Install.tsx` 에 있다.
+설치한 앱을 인터넷에 연결된 상태로 처음 열면 모든 화면을 받아 두어 인터넷 없이도 열린다(`public/sw.js`, 목록은 `app/offline.json/route.ts`). 새로 빌드해 올리면 다음에 열 때 새로 받는다.
+`npm run dev` 에서는 저장 기능을 끈다. 시험할 때는 `npm run build` 뒤 `out/` 을 연다.
+
 ## 소리
 
 지금은 기기에 들어 있는 한국어 음성을 임시로 쓴다. 한국어 음성이 없는 기기에서는 소리 없이 읽는 순서만 안내한다.
@@ -57,6 +64,6 @@ npm run build    # out/ 에 정적 파일 생성 (서버 없이 배포)
 
 학습 기록은 브라우저(localStorage)에만 저장된다.
 
-## 참고 자료
+## 사진
 
-`reference/` 는 이용 조건을 확인하지 않은 참고용 그림을 두는 곳이다. 앱에 포함되지 않는다. `public/` 에 있는 파일은 화면에 쓰지 않아도 모두 배포되므로, 확인된 파일만 둔다.
+`public/` 에 있는 파일은 화면에 쓰지 않아도 모두 배포되므로, 이용 조건을 확인한 파일만 둔다.
