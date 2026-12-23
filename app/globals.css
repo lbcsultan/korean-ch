@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f8f7;
+  --card: #ffffff;
+  --ink: #17201d;
+  --ink-2: #3c4844;
+  --ink-3: #63706b;
+  --line: #dbe3df;
+  --accent: #0b6b57;
+  --accent-soft: #e0f1ec;
+  --on-accent: #ffffff;
+  /* 아래 메뉴의 높이와 왼쪽 메뉴의 너비 */
+  --nav: calc(3.5rem + env(safe-area-inset-bottom));
+  --side: 0px;
+  /* 자음 · 모음 · 받침 */
+  --cho: #1d5fbf;
+  --jung: #b4430f;
+  --jong: #7a35a8;
+  --mouth: #d9776f;
+  --mouth-in: #5a1f24;
+  --lip: #c4505a;
+  --skin: #f3d9c6;
+  --air: #fff8f2;
+  --sun: #f2b441;
+  --soil: #d9c3a0;
+}
+@media (min-width: 64rem) {
+  :root {
+    --nav: 0px;
+    --side: 16rem;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121715;
+    --card: #1b2220;
+    --ink: #eef4f1;
+    --ink-2: #c0cbc6;
+    --ink-3: #96a49e;
+    --line: #2f3a36;
+    --accent: #5fcfb3;
+    --accent-soft: #1b3a32;
+    --on-accent: #0d1a16;
+    --cho: #82b4ff;
+    --jung: #ff9d6b;
+    --jong: #cf9bf2;
+    --skin: #6b5548;
+    --air: #2a211d;
+    --soil: #5c4a33;
+  }
+}
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-cho: var(--cho);
+  --color-jung: var(--jung);
+  --color-jong: var(--jong);
+  /* 앱 전체에서 14px 아래로는 쓰지 않는다 */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.3rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65rem;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+:lang(ko) {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  word-break: keep-all;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

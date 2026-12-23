@@ -1,0 +1,62 @@
+"use client";
+
+import Link from "next/link";
+import { useProgress } from "@/lib/progress";
+import { LIST, LIST_ITEM } from "./ui";
+
+interface LessonCard {
+  id: string;
+  title: string;
+  ko: string;
+  items: { id: string; ko: string }[];
+}
+
+export function Home({ lessons }: { lessons: LessonCard[] }) {
+  const progress = useProgress();
+  const all = lessons.flatMap((l) => l.items);
+  const again = all.filter((it) => progress[it.id] === "again");
+  const next = all.find((it) => !progress[it.id]);
+
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold">先读字，再连词，最后读整句</h1>
+      {next && (
+        <Link href={`/read/${next.id}/`} className="block rounded-2xl bg-accent px-5 py-4 text-on-accent">
+          <span className="text-sm">{next === all[0] ? "从这里开始" : "继续学习"}</span>
+          <span lang="ko" className="block text-2xl font-bold">{next.ko}</span>
+        </Link>
+      )}
+      {again.length > 0 && (
+        <section>
+          <h2 className="mb-2 font-bold">还要练的（{again.length}）</h2>
+          <ul className="flex flex-wrap gap-2">
+            {again.map((it) => (
+              <li key={it.id}>
+                <Link href={`/read/${it.id}/`} lang="ko" className="block rounded-lg border border-line bg-card px-3 py-2">{it.ko}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section>
+        <h2 className="mb-2 font-bold">课程</h2>
+        <ul className={LIST}>
+          {lessons.map((l) => {
+            const ok = l.items.filter((it) => progress[it.id] === "ok").length;
+            return (
+              <li key={l.id} className={LIST_ITEM}>
+                <Link href={`/lesson/${l.id}/`} className="flex items-center justify-between px-4 py-3">
+                  <span>
+                    <span className="block text-lg font-bold">{l.title}</span>
+                    <span lang="ko" className="text-sm text-ink-3">{l.ko}</span>
+                  </span>
+                  <span className="text-sm text-ink-3">读顺 {ok}/{l.items.length}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,29 @@
+"use client";
+
+import Link from "next/link";
+import { useProgress } from "@/lib/progress";
+import { LIST, LIST_ITEM } from "./ui";
+
+export function LessonList({ title, items }: { title: string; items: { id: string; ko: string; zh: string }[] }) {
+  const progress = useProgress();
+  return (
+    <section>
+      <h2 className="mb-2 font-bold">{title}</h2>
+      <ul className={LIST}>
+        {items.map((it) => (
+          <li key={it.id} className={LIST_ITEM}>
+            <Link href={`/read/${it.id}/`} className="flex items-center justify-between gap-3 px-4 py-3">
+              <span>
+                <span lang="ko" className="block text-xl font-bold">{it.ko}</span>
+                <span className="text-sm text-ink-2">{it.zh}</span>
+              </span>
+              <span className="shrink-0 text-sm text-ink-3">
+                {progress[it.id] === "ok" ? "✓ 读顺了" : progress[it.id] === "again" ? "还要练" : ""}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
