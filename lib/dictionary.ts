@@ -18,9 +18,9 @@ export interface Entry {
   say?: { sound: string; why: "tense" | "n" };
   /** 가게, 회사, 땅, 사람의 이름 */
   name?: true;
-  /** 이 단어가 있는 묶음 */
+  /** 이 단어가 있는 묶음. 묶음이 없는 큰 사전의 단어는 사전의 주소 */
   href: string;
-  deck: { ko: string; zh: string };
+  deck?: { ko: string; zh: string };
 }
 
 function collect(): Entry[] {
@@ -70,16 +70,33 @@ export const ENTRIES = collect();
 
 const initials = (ko: string) => [...ko].map((ch) => (isHangul(ch) ? split(ch).cho : ch)).join("");
 const clean = (s: string) => s.normalize("NFC").replace(/\s+/g, "").toLowerCase();
-const INDEX = ENTRIES.map((x) => ({ x, ko: clean(x.ko), first: initials(x.ko), polite: x.polite ?? "", rest: `${clean(x.zh)}|${clean(x.src ?? "")}` }));
+const indexOf = <X extends Entry>(list: X[]) => list.map((x) => ({ x, ko: clean(x.ko), first: initials(x.ko), polite: x.polite ?? "", rest: `${clean(x.zh)}|${clean(x.src ?? "")}` }));
+const INDEX = indexOf(ENTRIES);
 
-/** 한국어, 초성(ㅎㄱ), 중국어, 한자, 원래 말로 찾는다. 딱 맞는 단어가 먼저 나온다. */
-export function search(query: string): Entry[] {
+const MEANINGS = new Map<string, Set<string>>();
+const terms = (x: Entry) => [...x.zh.split(/[；、，/（）]/), ...(x.src ? [x.src] : [])].map(clean).filter(Boolean);
+for (const x of ENTRIES) MEANINGS.set(x.ko, new Set([...(MEANINGS.get(x.ko) ?? []), ...terms(x)]));
+
+/** 큰 사전에서 앱의 단어장과 뜻이 겹치는 단어를 빼고 찾기 좋게 만든다. 배(船)처럼 뜻이 다르면 남긴다. */
+export function moreIndex<X extends Entry>(list: X[]) {
+  const seen = new Set<string>();
+  return indexOf(
+    list.filter((x) => {
+      const same = `${x.ko}|${x.zh}`; // 경제적(명사)과 경제적(관형사)
+      if (seen.has(same) || terms(x).some((t) => MEANINGS.get(x.ko)?.has(t))) return false;
+      return seen.add(same);
+    }),
+  );
+}
+
+/** 한국어, 초성(ㅎㄱ), 중국어, 한자, 원래 말로 찾는다. 딱 맞는 단어가, 그중에서도 앱의 단어장에 있는 것이 먼저 나온다. */
+export function search<X extends Entry>(query: string, more: ReturnType<typeof moreIndex<X>> = []): (Entry | X)[] {
   const q = clean(query);
   if (!q) return [];
   const onlyInitials = [...q].every((ch) => CHO.includes(ch));
   const korean = /[가-힣]/.test(q);
-  const hits: { x: Entry; rank: number }[] = [];
-  for (const it of INDEX) {
+  const hits: { x: Entry | X; rank: number }[] = [];
+  for (const it of [...INDEX, ...more]) {
     let rank = -1;
     if (onlyInitials) rank = it.first === q ? 0 : it.first.startsWith(q) ? 1 : -1;
     else if (korean) {
@@ -88,7 +105,7 @@ export function search(query: string): Entry[] {
       else if (it.ko.includes(q)) rank = 2;
       else if (it.polite.startsWith(q)) rank = 3;
     } else {
-      const words = it.rest.split(/[|；、（）]/);
+      const words = it.rest.split(/[|；、（）＋/]/);
       rank = words.includes(q) ? 0 : words.some((w) => w.startsWith(q)) ? 1 : it.rest.includes(q) ? 2 : -1;
     }
     if (rank >= 0) hits.push({ x: it.x, rank });

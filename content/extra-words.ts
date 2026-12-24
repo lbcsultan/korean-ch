@@ -3,7 +3,7 @@ import type { Origin } from "./blocks.ts";
 /** 카드에는 없지만 문장을 풀이할 때 필요한 말. 중국어 풀이는 Claude가 쓴 초안이며 원어민 검수가 필요하다. */
 export const EXTRA_WORDS: { ko: string; zh: string; polite?: string; origin?: Origin }[] = [
   { ko: "하다", polite: "해요", zh: "做" }, { ko: "되다", polite: "돼요", zh: "成为；可以" }, { ko: "이다", polite: "이에요", zh: "是" },
-  { ko: "싶다", polite: "싶어요", zh: "想（做）" }, { ko: "않다", polite: "않아요", zh: "不" }, { ko: "계시다", polite: "계세요", zh: "在（尊敬）" },
+  { ko: "싶다", polite: "싶어요", zh: "想（做）" }, { ko: "마세요", zh: "请不要（做）" }, { ko: "마십시오", zh: "请不要（做）" }, { ko: "말아요", zh: "别（做）" }, { ko: "않다", polite: "않아요", zh: "不" }, { ko: "계시다", polite: "계세요", zh: "在（尊敬）" },
   { ko: "고프다", polite: "고파요", zh: "饿" }, { ko: "죄송하다", polite: "죄송해요", zh: "抱歉" },
   { ko: "괜찮다", polite: "괜찮아요", zh: "没关系；还可以" },
   { ko: "다니다", polite: "다녀요", zh: "上（学、班）；来往" }, { ko: "걸리다", polite: "걸려요", zh: "花（时间）；得（病）" }, { ko: "깎다", polite: "깎아요", zh: "减价；削" },

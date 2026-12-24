@@ -31,3 +31,8 @@ test("모양이 같은 이름은 찾기에 둘 다 나오고, 문장 풀이에�
   assert.equal(analyze("한강에 가요.", "x").words[0].zh, "汉江");
   assert.ok(search("人工智能").some((x) => x.ko === "인공지능"));
 });
+
+test("주제별 단어의 좁은 뜻이 보통 문장에 나오지 않는다", () => {
+  assert.equal(analyze("날씨가 좋아요.", "x").words.at(-1)?.zh, "好");
+  assert.equal(analyze("처음처럼 해요.", "x").words[0].ko, "처음");
+});
